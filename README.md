@@ -1,38 +1,37 @@
 # nRF52840 Embassy + MCUBoot + BLE Template
 
 A production-ready Rust firmware template for nRF52840 featuring:
-- 🦀 **Rust** with Embassy async runtime
-- 🔵 **Bluetooth LE** via Nordic SoftDevice Controller + trouble-host
-- 🥾 **MCUBoot** bootloader support for secure firmware updates
-- ⚡ **Async/await** for efficient multitasking
-- 🔧 **Ready to customize** - minimal but complete foundation
+- **Rust** with Embassy async runtime
+- **Bluetooth LE** via Nordic SoftDevice Controller + trouble-host
+- **MCUBoot** bootloader support for secure firmware updates
+- **Async/await** for efficient multitasking
+- **Ready to customize** - minimal but complete foundation
 
 ## Features
 
-- ✅ Embassy async runtime (no RTOS needed)
-- ✅ Bluetooth LE 5.x with GATT server
-- ✅ Battery service example
-- ✅ MCUBoot memory layout (bootloader-ready)
-- ✅ LED blinky example (P0.13, P0.14)
-- ✅ defmt logging via RTT
-- ✅ Panic handler with system reset
-- ✅ ~120KB binary size
+- Embassy async runtime (no RTOS needed)
+- Bluetooth LE 5.x with GATT server
+- Battery service example
+- MCUBoot memory layout (bootloader-ready)
+- LED blinky example (P0.13, P0.14)
+- defmt logging via RTT
+- Panic handler with system reset
+- ~120KB binary size
 
 ## Quick Start
 
 ### Prerequisites
 
 ```bash
-# Install Rust nightly
-rustup toolchain install nightly-2024-12-10
+# Install Rust and required components
 rustup target add thumbv7em-none-eabi
+rustup component add llvm-tools-preview
 
 # Install probe-rs
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.sh | sh
 
 # Install cargo-binutils
 cargo install cargo-binutils
-rustup component add llvm-tools-preview
 ```
 
 ### Build & Flash
@@ -84,46 +83,6 @@ nrf52840-embassy-template/
 └── Cargo.toml             # Workspace config
 ```
 
-## Customize for Your Project
-
-### 1. Rename the Project
-
-```bash
-# Update app/Cargo.toml
-name = "your-project-name"
-authors = ["Your Name <you@example.com>"]
-description = "Your project description"
-```
-
-### 2. Change BLE Device Name
-
-Edit `app/src/ble.rs`:
-```rust
-const NAME: &str = "YourDeviceName";
-```
-
-### 3. Add More GPIO
-
-Edit `app/src/main.rs` to add buttons, sensors, etc:
-```rust
-#[embassy_executor::task]
-async fn button_task(button: peripherals::P0_11) {
-    let button = Input::new(button, Pull::Up);
-    // Your logic here
-}
-```
-
-### 4. Add Custom GATT Services
-
-Edit `app/src/ble.rs`:
-```rust
-#[gatt_service(uuid = "12345678-1234-5678-1234-56789abcdef0")]
-struct CustomService {
-    #[characteristic(uuid = "12345678-1234-5678-1234-56789abcdef1", read, write, notify)]
-    custom_value: u32,
-}
-```
-
 ## Testing BLE
 
 1. **Flash the firmware**
@@ -131,10 +90,6 @@ struct CustomService {
 3. **Scan** for "nRF52840-App"
 4. **Connect** and explore services
 5. **Read** Battery Service → Battery Level (87%)
-
-## License
-
-MIT OR Apache-2.0
 
 ## Resources
 
