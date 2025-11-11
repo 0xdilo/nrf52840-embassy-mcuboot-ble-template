@@ -1,6 +1,6 @@
-# nRF52840 Embassy Template
+# nRF52840 Embassy + MCUBoot + BLE Template
 
-A production-ready firmware template for nRF52840 featuring:
+A production-ready Rust firmware template for nRF52840 featuring:
 - 🦀 **Rust** with Embassy async runtime
 - 🔵 **Bluetooth LE** via Nordic SoftDevice Controller + trouble-host
 - 🥾 **MCUBoot** bootloader support for secure firmware updates
@@ -41,7 +41,12 @@ rustup component add llvm-tools-preview
 # Quick flash (baremetal mode)
 cd app
 cargo run --release --features panic-probe,baremetal
+
+# Or shorter
+cargo run -r --features baremetal
 ```
+
+> **Note:** Always build from the `app/` directory. Building from root with `cargo build` will fail due to toolchain issues.
 
 ## Hardware Configuration
 
