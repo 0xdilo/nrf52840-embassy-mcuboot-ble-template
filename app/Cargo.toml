@@ -2,11 +2,8 @@
 edition = "2021"
 name = "nrf52840-app"
 version = "0.1.0"
-license = "MIT OR Apache-2.0"
 build = "build.rs"
 resolver = "2"
-authors = ["Your Name <you@example.com>"]
-description = "nRF52840 application with Embassy, MCUBoot, and BLE support"
 
 [dependencies]
 embassy-futures = { version = "0.1" }
