@@ -38,15 +38,16 @@ rustup component add llvm-tools-preview
 ### Build & Flash
 
 ```bash
-# Quick flash (baremetal mode)
+# From root directory (workspace)
+cargo run --release --features baremetal
+
+# Or from app/ directory
 cd app
-cargo run --release --features panic-probe,baremetal
-
-# Or shorter
 cargo run -r --features baremetal
-```
 
-> **Note:** Always build from the `app/` directory. Building from root with `cargo build` will fail due to toolchain issues.
+# With panic debugging
+cargo run -r --features panic-probe,baremetal
+```
 
 ## Hardware Configuration
 
