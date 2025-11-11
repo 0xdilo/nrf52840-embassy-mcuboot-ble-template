@@ -1,0 +1,23 @@
+[workspace]
+members = ["app"]
+resolver = "2"
+
+[patch.crates-io]
+nrf-mpsl = { git = "https://github.com/alexmoon/nrf-sdc.git", rev = "551a95436e999b4290b4a33383aa3d6747b63dd9" }
+nrf-sdc = { git = "https://github.com/alexmoon/nrf-sdc.git", rev = "551a95436e999b4290b4a33383aa3d6747b63dd9" }
+trouble-host = { git = "https://github.com/embassy-rs/trouble.git", rev = "54cd0465ca497495b5890d896fc1f048f0a0f1ee" }
+
+embassy-executor = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-nrf = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-sync = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-futures = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-time = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-time-driver = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy.git", rev = "bcebe4c4d5b597da0b8741916e450c46e6fef06e" }
+
+[profile.release]
+debug = 2
+codegen-units = 1
+incremental = false
+lto = "fat"
+opt-level = 's'
